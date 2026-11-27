@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 2 · Arquitectura de Computadoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Sora:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== ENCABEZADO ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-mark"></span>Arquitectura de Computadoras</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="unidad1.html">Unidad 1</a></li>
+        <li><a href="unidad2.html" aria-current="page">Unidad 2</a></li>
+        <li><a href="unidad3.html">Unidad 3</a></li>
+        <li><a href="unidad4.html">Unidad 4</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== ENCABEZADO DE LA UNIDAD ===== -->
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="tag">Unidad 2 de 4</p>
+      <h1>Unidad <span class="hl">2</span></h1>
+      <p class="lead">Estructura y funcionamiento de la unidad central de procesamiento</p>
+    </div>
+  </section>
+
+  <div class="wrap unit">
+    <!-- ===== ÍNDICE DEL TEMARIO ===== -->
+    <details class="toc" open>
+      <summary>Temario</summary>
+      <ol>
+      <li><a href="#t2-1"><span>2.1</span>Organización del procesador</a></li>
+      <li><a href="#t2-2"><span>2.2</span>Estructura de registros</a></li>
+      <li><a href="#t2-2-1" style="padding-left:18px"><span>2.2.1</span>Registros visibles para el usuario</a></li>
+      <li><a href="#t2-2-2" style="padding-left:18px"><span>2.2.2</span>Registros de control y de estado</a></li>
+      <li><a href="#t2-2-3" style="padding-left:18px"><span>2.2.3</span>Ejemplos de registros de CPU reales</a></li>
+      <li><a href="#t2-3"><span>2.3</span>El ciclo de instrucción</a></li>
+      <li><a href="#t2-3-1" style="padding-left:18px"><span>2.3.1</span>Ciclo fetch-decode-execute</a></li>
+      <li><a href="#t2-3-2" style="padding-left:18px"><span>2.3.2</span>Segmentación de instrucciones</a></li>
+      <li><a href="#t2-3-3" style="padding-left:18px"><span>2.3.3</span>Conjunto de instrucciones, características y funciones</a></li>
+      <li><a href="#t2-3-4" style="padding-left:18px"><span>2.3.4</span>Modos de direccionamiento</a></li>
+      <li><a href="#t2-4"><span>2.4</span>Casos de estudio de CPU reales</a></li>
+      <li class="toc-mat"><a href="#material"><span>▸</span>Material de la unidad</a></li>
+      </ol>
+    </details>
+
+    <!-- ===== CONTENIDO ===== -->
+    <div class="content">
+<section class="topic" id="t2-1">
+  <div class="topic-head"><span class="num">2.1</span><h2>Organización del procesador</h2></div>
+  <p>El procesador o CPU (Central Processing Unit) interpreta y ejecuta las instrucciones de los programas. Coordina las operaciones internas del sistema y procesa la información necesaria para que la computadora funcione. Para lograrlo usa componentes internos que trabajan de forma sincronizada.</p>
+  <div class="mini">
+    <div><b>Unidad de control</b><p>Busca, decodifica y dirige la ejecución de cada instrucción.</p></div>
+    <div><b>ALU</b><p>Ejecuta las operaciones aritméticas y lógicas.</p></div>
+    <div><b>Registros</b><p>Almacenamiento interno de alta velocidad.</p></div>
+    <div><b>Buses internos</b><p>Mueven datos, direcciones y señales entre las partes.</p></div>
+  </div>
+</section>
+
+<section class="topic" id="t2-2">
+  <div class="topic-head"><span class="num">2.2</span><h2>Estructura de registros</h2></div>
+  <p>Los registros son pequeñas unidades de almacenamiento de alta velocidad dentro de la CPU. Guardan temporalmente datos, instrucciones y direcciones de memoria durante la ejecución de los programas. Como son tan rápidos, reducen los accesos a la RAM y mejoran el rendimiento.</p>
+
+  <div class="sub" id="t2-2-1">
+    <h3><span class="num">2.2.1</span> Registros visibles para el usuario</h3>
+    <p>Son los registros a los que el programador puede acceder directamente con instrucciones. Se usan para almacenar datos temporales, direcciones de memoria y resultados de operaciones.</p>
+  </div>
+
+  <div class="sub" id="t2-2-2">
+    <h3><span class="num">2.2.2</span> Registros de control y de estado</h3>
+    <p>Supervisan y coordinan la ejecución de las instrucciones.</p>
+    <div class="mini">
+      <div><b>Contador de programa (PC)</b><p>Dirección de la próxima instrucción.</p></div>
+      <div><b>Registro de instrucción (IR)</b><p>Instrucción que se está ejecutando.</p></div>
+      <div><b>Estado / flags</b><p>Indican cero, negativo, desbordamiento o acarreo.</p></div>
+      <div><b>Registro de control</b><p>Configura el modo de operación del procesador.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t2-2-3">
+    <h3><span class="num">2.2.3</span> Ejemplos de registros de CPU reales</h3>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Función</th><th>x86 (Intel / AMD)</th><th>ARM</th></tr>
+      <tr><td>Propósito general</td><td><code>EAX</code>, <code>EBX</code>, <code>ECX</code>, <code>EDX</code></td><td><code>R0</code>–<code>R15</code></td></tr>
+      <tr><td>Contador de programa</td><td><code>EIP</code></td><td><code>PC</code></td></tr>
+      <tr><td>Estado</td><td><code>EFLAGS</code>: carry, zero, sign, overflow</td><td><code>CPSR</code>: flags y modo de ejecución</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="topic" id="t2-3">
+  <div class="topic-head"><span class="num">2.3</span><h2>El ciclo de instrucción</h2></div>
+  <p>Describe cómo la CPU procesa cada orden.</p>
+  <ol class="flow">
+    <li><b>Fetch</b>La unidad de control obtiene la instrucción de memoria usando el PC.</li>
+    <li><b>Decode</b>Se interpreta el código de operación.</li>
+    <li><b>Execute</b>La ALU realiza la operación.</li>
+    <li><b>Memory</b>Se lee o escribe en memoria, si aplica.</li>
+    <li><b>Write Back</b>El resultado se guarda en un registro o en memoria.</li>
+  </ol>
+
+  <div class="sub" id="t2-3-1">
+    <h3><span class="num">2.3.1</span> Ciclo fetch-decode-execute</h3>
+    <ul>
+      <li><strong>Fetch (captura):</strong> la unidad de control obtiene la instrucción de la RAM usando el contador de programa.</li>
+      <li><strong>Decode (decodificación):</strong> la unidad de control interpreta la instrucción y determina qué operación realizar y qué recursos usar.</li>
+      <li><strong>Execute (ejecución):</strong> la ALU o la unidad de coma flotante ejecuta la operación, y el resultado se guarda en registros o memoria.</li>
+    </ul>
+  </div>
+
+  <div class="sub" id="t2-3-2">
+    <h3><span class="num">2.3.2</span> Segmentación de instrucciones</h3>
+    <p>La segmentación divide el ciclo en etapas para que varias instrucciones se procesen en paralelo: mientras una se ejecuta, la siguiente ya se decodifica y otra más se captura.</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Ciclo</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+      <tr><td>Instrucción 1</td><td>F</td><td>D</td><td>E</td><td>M</td><td>W</td><td></td><td></td></tr>
+      <tr><td>Instrucción 2</td><td></td><td>F</td><td>D</td><td>E</td><td>M</td><td>W</td><td></td></tr>
+      <tr><td>Instrucción 3</td><td></td><td></td><td>F</td><td>D</td><td>E</td><td>M</td><td>W</td></tr>
+    </table></div>
+    <p class="callout">Sin segmentación, 3 instrucciones de 5 etapas tardarían 15 ciclos. Con segmentación terminan en 7.</p>
+  </div>
+
+  <div class="sub" id="t2-3-3">
+    <h3><span class="num">2.3.3</span> Conjunto de instrucciones, características y funciones</h3>
+    <p>El <strong>ISA</strong> (Instruction Set Architecture) define las operaciones que la CPU puede ejecutar.</p>
+    <div class="mini">
+      <div><b>Tipos de instrucciones</b><p>Aritméticas, lógicas, de control de flujo, de acceso a memoria y de E/S.</p></div>
+      <div><b>Modos de direccionamiento</b><p>Cómo se accede a los datos: directo, indirecto, inmediato, por registro.</p></div>
+      <div><b>Tamaño de palabra</b><p>Bits que procesa la CPU: 32 o 64.</p></div>
+    </div>
+    <p>Sus funciones clave son ejecutar operaciones matemáticas y lógicas, controlar el flujo de los programas (saltos y ciclos), gestionar la comunicación con memoria y periféricos, y coordinar procesos mediante interrupciones.</p>
+  </div>
+
+  <div class="sub" id="t2-3-4">
+    <h3><span class="num">2.3.4</span> Modos de direccionamiento</h3>
+    <p>Indican al procesador dónde se encuentra el operando que debe usar.</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Modo</th><th>Dónde está el dato</th><th>Ejemplo</th></tr>
+      <tr><td>Inmediato</td><td>Dentro de la instrucción.</td><td><code>MOV R1, #10</code></td></tr>
+      <tr><td>Directo o absoluto</td><td>En la dirección de memoria indicada.</td><td><code>MOV R1, [1000]</code></td></tr>
+      <tr><td>Indirecto</td><td>La dirección indicada contiene otra dirección que apunta al dato.</td><td>—</td></tr>
+      <tr><td>Por registro</td><td>En un registro de la CPU.</td><td><code>ADD R1, R2</code></td></tr>
+      <tr><td>Indirecto por registro</td><td>El registro contiene la dirección del dato.</td><td><code>MOV R1, [R2]</code></td></tr>
+      <tr><td>Indexado</td><td>Dirección base + índice. Útil para arreglos.</td><td>1000 + 20 = 1020</td></tr>
+      <tr><td>Basado en registro</td><td>Registro base + desplazamiento. Útil para variables locales.</td><td>1000 + 20 = 1020</td></tr>
+      <tr><td>Relativo</td><td>PC + desplazamiento.</td><td>DE = PC + desp.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="topic" id="t2-4">
+  <div class="topic-head"><span class="num">2.4</span><h2>Casos de estudio de CPU reales</h2></div>
+  <p>Consisten en tomar un procesador real y analizar su arquitectura, núcleos, frecuencia y demás características.</p>
+  <div class="mini">
+    <div><b>Intel Core</b><p>Arquitectura x86-64.</p></div>
+    <div><b>AMD Ryzen</b><p>Arquitectura x86-64.</p></div>
+    <div><b>ARM Cortex</b><p>Para dispositivos móviles, con enfoque RISC (Reduced Instruction Set Computer).</p></div>
+    <div><b>Apple Silicon</b><p>Basado en ARM con diseño SoC (System on a Chip).</p></div>
+    <div><b>Intel 8086</b><p>De 1978, base de la familia x86. Sus conceptos son más fáciles de visualizar que en una CPU moderna.</p></div>
+  </div>
+  <p class="callout">En la Práctica 2 se analizaron procesadores reales: Celeron D 352, Celeron D 336, Pentium Dual-Core E2140 y un Xeon LGA 771. La conclusión fue que el rendimiento depende de la arquitectura, los núcleos, la caché y la eficiencia, no solo de los GHz.</p>
+</section>
+
+      <!-- ===== MATERIAL DE LA UNIDAD ===== -->
+      <section class="material" id="material">
+        <div class="topic-head"><span class="num">Material</span><h2>Material de la <span class="hl">unidad</span></h2></div>
+      <div class="pdf-card">
+        <div class="pdf-info">
+          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <div>
+            <h3>Presentación Unidad 2</h3>
+            <p>Estructura y funciones de la CPU · 17 diapositivas.</p>
+          </div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn" href="assets/presentaciones/unidad2.pdf" target="_blank" rel="noopener">Abrir</a>
+          <a class="btn ghost" href="assets/presentaciones/unidad2.pdf" download>Descargar</a>
+        </div>
+      </div>
+      <div class="pdf-viewer">
+        <iframe src="assets/presentaciones/unidad2.pdf" title="Presentación Unidad 2" loading="lazy"></iframe>
+      </div>
+      <div class="pdf-card">
+        <div class="pdf-info">
+          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <div>
+            <h3>Reporte de la Práctica 2</h3>
+            <p>Análisis de procesadores Intel: Celeron D 352 y 336, Pentium E2140 y Xeon LGA 771.</p>
+          </div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn" href="assets/practicas/practica2.pdf" target="_blank" rel="noopener">Abrir</a>
+          <a class="btn ghost" href="assets/practicas/practica2.pdf" download>Descargar</a>
+        </div>
+      </div>
+        <div class="pager"><a class="btn ghost" href="unidad1.html">← Unidad 1</a><a class="btn" href="unidad3.html">Unidad 3 →</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ===== PIE DE PÁGINA ===== -->
+<footer class="foot">
+  <div class="wrap">
+    <span class="foot-id"><img src="logo.png" alt="Escudo del Instituto Tecnológico de Saltillo">Valery Berenice Alvarado Silva</span>
+    <span>No. Control: 24050844</span>
+    <span>Instituto Tecnológico de Saltillo</span>
+  </div>
+</footer>
+
+<script>
+  // En celular el temario empieza cerrado
+  if (window.matchMedia('(max-width: 960px)').matches) {
+    document.querySelector('.toc').removeAttribute('open');
+  }
+</script>
+</body>
+</html>

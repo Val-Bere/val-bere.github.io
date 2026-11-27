@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 4 · Arquitectura de Computadoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Sora:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== ENCABEZADO ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-mark"></span>Arquitectura de Computadoras</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="unidad1.html">Unidad 1</a></li>
+        <li><a href="unidad2.html">Unidad 2</a></li>
+        <li><a href="unidad3.html">Unidad 3</a></li>
+        <li><a href="unidad4.html" aria-current="page">Unidad 4</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== ENCABEZADO DE LA UNIDAD ===== -->
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="tag">Unidad 4 de 4</p>
+      <h1>Unidad <span class="hl">4</span></h1>
+      <p class="lead">Procesamiento paralelo</p>
+    </div>
+  </section>
+
+  <div class="wrap unit">
+    <!-- ===== ÍNDICE DEL TEMARIO ===== -->
+    <details class="toc" open>
+      <summary>Temario</summary>
+      <ol>
+      <li><a href="#t4-1"><span>4.1</span>Aspectos básicos de la computación paralela</a></li>
+      <li><a href="#t4-2"><span>4.2</span>Tipos de computación paralela</a></li>
+      <li><a href="#t4-2-1" style="padding-left:18px"><span>4.2.1</span>Clasificación</a></li>
+      <li><a href="#t4-2-2" style="padding-left:18px"><span>4.2.2</span>Arquitectura de computadores secuenciales</a></li>
+      <li><a href="#t4-2-3" style="padding-left:18px"><span>4.2.3</span>Organización de direcciones de memoria</a></li>
+      <li><a href="#t4-3"><span>4.3</span>Sistema de memoria compartida: multiprocesadores</a></li>
+      <li><a href="#t4-3-1" style="padding-left:18px"><span>4.3.1</span>Redes de interconexión dinámicas</a></li>
+      <li><a href="#t4-4"><span>4.4</span>Sistema de memoria distribuida: multicomputadores</a></li>
+      <li><a href="#t4-4-1" style="padding-left:18px"><span>4.4.1</span>Redes de interconexión estáticas</a></li>
+      <li><a href="#t4-5"><span>4.5</span>Casos de estudio</a></li>
+      <li class="toc-mat"><a href="#material"><span>▸</span>Material de la unidad</a></li>
+      </ol>
+    </details>
+
+    <!-- ===== CONTENIDO ===== -->
+    <div class="content">
+<section class="topic" id="t4-1">
+  <div class="topic-head"><span class="num">4.1</span><h2>Aspectos básicos de la computación paralela</h2></div>
+  <p>La computación paralela es el uso <strong>simultáneo</strong> de varios recursos de cómputo para resolver un problema. El problema se divide en partes que se ejecutan al mismo tiempo en distintos procesadores y luego se combinan los resultados.</p>
+  <p>Hasta cerca de 2005, los procesadores ganaban velocidad subiendo la frecuencia de reloj. Como la potencia crece con <code>P ≈ C · V² · f</code>, los chips llegaron a su límite térmico, y la industria pasó a poner <strong>más núcleos</strong> en lugar de núcleos más rápidos.</p>
+  <div class="mini">
+    <div><b>Granularidad</b><p>Relación entre cómputo y comunicación: fina (muchas tareas pequeñas) o gruesa (pocas grandes).</p></div>
+    <div><b>Sincronización</b><p>Coordinar el orden de las tareas con candados, semáforos o barreras.</p></div>
+    <div><b>Balanceo de carga</b><p>Repartir el trabajo para que ningún procesador quede ocioso.</p></div>
+    <div><b>Concurrencia vs. paralelismo</b><p>Concurrencia: tareas intercaladas en un núcleo. Paralelismo: al mismo tiempo en varios.</p></div>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <tr><th>Métrica</th><th>Fórmula</th><th>Significado</th></tr>
+    <tr><td>Aceleración (speedup)</td><td><code>S = T₁ / Tₚ</code></td><td>Cuántas veces más rápido es con p procesadores.</td></tr>
+    <tr><td>Eficiencia</td><td><code>E = S / p</code></td><td>Aprovechamiento de cada procesador. Ideal: 100 %.</td></tr>
+    <tr><td>Ley de Amdahl</td><td><code>S = 1 / [(1 − f) + f / p]</code></td><td>La parte secuencial limita la aceleración. Con f = 95 % el máximo es 20×.</td></tr>
+    <tr><td>Ley de Gustafson</td><td><code>S = p − α(p − 1)</code></td><td>Si el problema crece con p, la aceleración también crece.</td></tr>
+  </table></div>
+  <p class="callout">Ejemplo: un programa tarda 120 s en 1 núcleo y 20 s en 8 núcleos. S = 6 y E = 75 %.</p>
+  <p>El paralelismo ocurre en cuatro niveles: de <strong>bit</strong> (palabras de 8 a 64 bits), de <strong>instrucción</strong> (pipeline, superescalar), de <strong>datos</strong> (SIMD, GPU) y de <strong>tareas</strong> (multihilo, clústeres).</p>
+</section>
+
+<section class="topic" id="t4-2">
+  <div class="topic-head"><span class="num">4.2</span><h2>Tipos de computación paralela</h2></div>
+  <div class="mini">
+    <div><b>Multinúcleo</b><p>Varios núcleos en un chip con memoria compartida.</p></div>
+    <div><b>SMP</b><p>Procesadores iguales con una memoria común y un solo sistema operativo.</p></div>
+    <div><b>Clúster</b><p>Computadoras completas unidas por una red rápida.</p></div>
+    <div><b>MPP</b><p>Miles de nodos con red propietaria: supercomputadoras.</p></div>
+    <div><b>Grid y nube</b><p>Recursos distribuidos coordinados por software.</p></div>
+    <div><b>Aceleradores</b><p>GPU, TPU y FPGA para paralelismo de datos.</p></div>
+  </div>
+
+  <div class="sub" id="t4-2-1">
+    <h3><span class="num">4.2.1</span> Clasificación</h3>
+    <p>La <strong>taxonomía de Flynn</strong> (1966) clasifica las computadoras según sus flujos de instrucciones y de datos.</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Clase</th><th>Instrucciones · datos</th><th>Ejemplos</th></tr>
+      <tr><td>SISD</td><td>Una · uno</td><td>Computadora secuencial de Von Neumann, Intel 8086.</td></tr>
+      <tr><td>SIMD</td><td>Una · múltiples</td><td>Procesadores vectoriales, SSE/AVX, GPU.</td></tr>
+      <tr><td>MISD</td><td>Múltiples · uno</td><td>Muy raro; sistemas redundantes tolerantes a fallos.</td></tr>
+      <tr><td>MIMD</td><td>Múltiples · múltiples</td><td>Multinúcleos y clústeres. La más común hoy.</td></tr>
+    </table></div>
+    <p>MIMD se divide en <strong>multiprocesadores</strong> (memoria compartida: UMA, NUMA, COMA) y <strong>multicomputadores</strong> (memoria distribuida: MPP, clústeres). Según el modelo de programación hay <strong>SPMD</strong>, donde todos ejecutan el mismo programa sobre distintos datos, y <strong>MPMD</strong>, donde cada proceso ejecuta un programa distinto.</p>
+  </div>
+
+  <div class="sub" id="t4-2-2">
+    <h3><span class="num">4.2.2</span> Arquitectura de computadores secuenciales</h3>
+    <p>El modelo de Von Neumann (1945) guarda programa y datos en la misma memoria y los mueve por el mismo bus, una instrucción a la vez. El procesador es mucho más rápido que la memoria, así que pasa tiempo esperando datos: es el <strong>cuello de botella de Von Neumann</strong>. La arquitectura Harvard lo reduce separando memorias y buses.</p>
+    <p>Para acelerar el núcleo secuencial se usan:</p>
+    <div class="mini">
+      <div><b>Pipeline</b><p>5 etapas (IF, ID, EX, MEM, WB). En régimen estable, 1 instrucción por ciclo.</p></div>
+      <div><b>Superescalar</b><p>Varias unidades de ejecución; emite 2 o más instrucciones por ciclo.</p></div>
+      <div><b>Fuera de orden</b><p>Reordena instrucciones independientes para no esperar.</p></div>
+      <div><b>SMT</b><p>Un núcleo atiende 2 hilos (Hyper-Threading).</p></div>
+    </div>
+    <p>El pipeline tiene <strong>riesgos</strong>: estructurales (dos instrucciones piden el mismo recurso), de datos (se necesita un resultado que no está listo) y de control (un salto cambia el flujo). La jerarquía de memoria (registros, caché, RAM, SSD, disco) aprovecha la localidad para reducir esperas.</p>
+  </div>
+
+  <div class="sub" id="t4-2-3">
+    <h3><span class="num">4.2.3</span> Organización de direcciones de memoria</h3>
+    <p>En un espacio <strong>compartido</strong>, todos los procesadores ven la misma memoria y se comunican con LOAD/STORE. En uno <strong>distribuido</strong>, cada procesador tiene memoria privada y se comunica con SEND/RECEIVE.</p>
+    <div class="mini">
+      <div><b>UMA</b><p>Mismo tiempo de acceso a cualquier dirección. Típico de SMP con bus.</p></div>
+      <div><b>NUMA</b><p>Memoria local rápida y remota lenta. Con coherencia: CC-NUMA.</p></div>
+      <div><b>COMA</b><p>Toda la memoria funciona como caché; los datos migran a quien los usa.</p></div>
+    </div>
+    <p>El <strong>entrelazado</strong> reparte direcciones consecutivas entre módulos para leerlos en paralelo. La <strong>MMU</strong> traduce direcciones virtuales a físicas con tablas de páginas, y la <strong>TLB</strong> guarda las traducciones recientes.</p>
+  </div>
+</section>
+
+<section class="topic" id="t4-3">
+  <div class="topic-head"><span class="num">4.3</span><h2>Sistema de memoria compartida: multiprocesadores</h2></div>
+  <p>Sistema MIMD con dos o más procesadores que comparten un único espacio de direcciones, controlados por un solo sistema operativo. Se programan con hilos: Pthreads, OpenMP o hilos de Java.</p>
+  <p>Su gran problema es la <strong>coherencia de caché</strong>: si P1 cambia X a 7 en su caché y P2 todavía ve X = 5, los datos quedan inconsistentes. Se resuelve invalidando o actualizando las demás copias.</p>
+  <div class="mini">
+    <div><b>Snooping</b><p>Cada caché escucha el bus. Simple, pero no escala.</p></div>
+    <div><b>Directorio</b><p>Registra qué cachés tienen cada bloque. Escala a cientos de procesadores.</p></div>
+    <div><b>MESI</b><p>Estados de cada bloque: Modificado, Exclusivo, Compartido, Inválido.</p></div>
+    <div><b>Sincronización</b><p>Candados, instrucciones atómicas, semáforos y barreras evitan condiciones de carrera.</p></div>
+  </div>
+  <div class="pros">
+    <div><b>Ventajas</b><ul><li>Programación más sencilla.</li><li>Comunicación a velocidad de memoria.</li><li>Un solo sistema operativo.</li></ul></div>
+    <div><b>Desventajas</b><ul><li>Escalabilidad limitada.</li><li>Coherencia costosa.</li><li>Contención por la misma memoria.</li></ul></div>
+  </div>
+
+  <div class="sub" id="t4-3-1">
+    <h3><span class="num">4.3.1</span> Redes de interconexión dinámicas</h3>
+    <p>Las conexiones se establecen en tiempo de ejecución con conmutadores. Son <strong>indirectas</strong> porque los procesadores no se unen entre sí, sino a través de la red. Hay redes de <strong>medio compartido</strong> (bus) y <strong>conmutadas</strong> (crossbar y multietapa).</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Red</th><th>Costo</th><th>Bloqueo</th><th>Uso</th></tr>
+      <tr><td>Bus</td><td>O(N)</td><td>Sí, una transferencia a la vez</td><td>Pocos procesadores.</td></tr>
+      <tr><td>Multietapa (Omega)</td><td>O(N log N)</td><td>Parcial</td><td>Escalas intermedias.</td></tr>
+      <tr><td>Crossbar</td><td>O(N²)</td><td>No</td><td>Dentro de chips y switches.</td></tr>
+    </table></div>
+    <p>La red Omega usa log₂N etapas de conmutadores 2×2 unidos por <strong>perfect shuffle</strong> y enruta por etiqueta de destino: en cada etapa, un bit 0 va a la salida superior y un 1 a la inferior. Los datos viajan por conmutación de circuitos o de paquetes (store-and-forward o wormhole).</p>
+  </div>
+</section>
+
+<section class="topic" id="t4-4">
+  <div class="topic-head"><span class="num">4.4</span><h2>Sistema de memoria distribuida: multicomputadores</h2></div>
+  <p>Conjunto de nodos con procesador, memoria local e interfaz de red. No hay espacio de direcciones global: los nodos cooperan <strong>enviando mensajes</strong>, normalmente con <strong>MPI</strong> (Send, Recv, Bcast, Scatter, Gather, Reduce). Escalan a millones de núcleos.</p>
+  <div class="table-wrap"><table class="t">
+    <tr><th>Aspecto</th><th>Multiprocesador</th><th>Multicomputador</th></tr>
+    <tr><td>Direcciones</td><td>Único y global</td><td>Privado por nodo</td></tr>
+    <tr><td>Comunicación</td><td>Variables compartidas</td><td>Mensajes</td></tr>
+    <tr><td>Red típica</td><td>Dinámica</td><td>Estática</td></tr>
+    <tr><td>Escala</td><td>Decenas a cientos</td><td>Miles a millones</td></tr>
+    <tr><td>Programación</td><td>OpenMP, Pthreads</td><td>MPI</td></tr>
+  </table></div>
+  <p>Hoy se usan <strong>sistemas híbridos</strong>: memoria compartida dentro de cada nodo y paso de mensajes entre nodos.</p>
+
+  <div class="sub" id="t4-4-1">
+    <h3><span class="num">4.4.1</span> Redes de interconexión estáticas</h3>
+    <p>Enlaces fijos punto a punto entre nodos. Se evalúan por su <strong>diámetro</strong> (máxima distancia en saltos), <strong>grado</strong> (enlaces por nodo), <strong>ancho de bisección</strong> y <strong>costo</strong>.</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Topología</th><th>Diámetro</th><th>Bisección</th><th>Grado</th></tr>
+      <tr><td>Completa</td><td>1</td><td>p²/4</td><td>p − 1</td></tr>
+      <tr><td>Estrella</td><td>2</td><td>1</td><td>p − 1</td></tr>
+      <tr><td>Lineal</td><td>p − 1</td><td>1</td><td>2</td></tr>
+      <tr><td>Anillo</td><td>⌊p/2⌋</td><td>2</td><td>2</td></tr>
+      <tr><td>Árbol binario</td><td>2 log((p+1)/2)</td><td>1</td><td>3</td></tr>
+      <tr><td>Malla 2D</td><td>2(√p − 1)</td><td>√p</td><td>4</td></tr>
+      <tr><td>Toro 2D</td><td>2⌊√p/2⌋</td><td>2√p</td><td>4</td></tr>
+      <tr><td>Hipercubo</td><td>log p</td><td>p/2</td><td>log p</td></tr>
+    </table></div>
+    <p>El <strong>fat tree</strong> engrosa los enlaces hacia la raíz y se usa en clústeres con InfiniBand. En mallas se enruta con <strong>XY</strong> (primero en X, luego en Y) y en hipercubos con <strong>e-cube</strong>, corrigiendo un bit a la vez.</p>
+  </div>
+</section>
+
+<section class="topic" id="t4-5">
+  <div class="topic-head"><span class="num">4.5</span><h2>Casos de estudio</h2></div>
+  <div class="table-wrap"><table class="t">
+    <tr><th>Caso</th><th>Flynn</th><th>Memoria</th><th>Interconexión</th></tr>
+    <tr><td>Laptop multinúcleo</td><td>MIMD</td><td>Compartida (UMA / NUMA)</td><td>Anillo o malla en el chip</td></tr>
+    <tr><td>GPU</td><td>SIMD / SIMT</td><td>Compartida en la tarjeta</td><td>Crossbar interno</td></tr>
+    <tr><td>Clúster MapReduce</td><td>MIMD</td><td>Distribuida</td><td>Ethernet, fat tree</td></tr>
+    <tr><td>Frontier / El Capitan</td><td>MIMD + SIMD</td><td>Híbrida</td><td>Slingshot (dragonfly)</td></tr>
+    <tr><td>LineShine</td><td>MIMD</td><td>Híbrida</td><td>LingQi (propietaria)</td></tr>
+  </table></div>
+  <div class="mini">
+    <div><b>TOP500 (junio 2026)</b><p>LineShine (China) encabeza con 2,198 PFLOPS, seguida de El Capitan, Frontier, Aurora y JUPITER.</p></div>
+    <div><b>Frontier</b><p>Primera supercomputadora exaescala (2022): CPU AMD EPYC + GPU MI250X.</p></div>
+    <div><b>GPU</b><p>Miles de núcleos simples; ejecuta hilos en grupos de 32 con la misma instrucción.</p></div>
+    <div><b>MapReduce</b><p>Google, 2004: miles de computadoras procesan datos en paralelo. Base de Hadoop y Spark.</p></div>
+  </div>
+</section>
+
+      <!-- ===== MATERIAL DE LA UNIDAD ===== -->
+      <section class="material" id="material">
+        <div class="topic-head"><span class="num">Material</span><h2>Material de la <span class="hl">unidad</span></h2></div>
+      <div class="pdf-card">
+        <div class="pdf-info">
+          <span class="pdf-icon web" aria-hidden="true">WEB</span>
+          <div>
+            <h3>Presentación Unidad 4</h3>
+            <p>Procesamiento paralelo · presentación interactiva de 74 diapositivas. Usa las flechas para avanzar.</p>
+          </div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn" href="assets/presentaciones/unidad4.html" target="_blank" rel="noopener">Abrir</a>
+          <a class="btn ghost" href="assets/presentaciones/unidad4.html" download>Descargar</a>
+        </div>
+      </div>
+      <div class="pdf-viewer deck">
+        <iframe src="assets/presentaciones/unidad4.html" title="Presentación Unidad 4" loading="lazy"></iframe>
+      </div>
+      <div class="pdf-card pending">
+        <div class="pdf-info">
+          <span class="pdf-icon off" aria-hidden="true">PDF</span>
+          <div>
+            <h3>Reporte de la Práctica 4</h3>
+            <p>Se agregará cuando se realice la práctica.</p>
+          </div>
+        </div>
+        <span class="pill">Pendiente</span>
+      </div>
+        <div class="pager"><a class="btn ghost" href="unidad3.html">← Unidad 3</a><a class="btn" href="index.html#tareas">Ver tareas →</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ===== PIE DE PÁGINA ===== -->
+<footer class="foot">
+  <div class="wrap">
+    <span class="foot-id"><img src="logo.png" alt="Escudo del Instituto Tecnológico de Saltillo">Valery Berenice Alvarado Silva</span>
+    <span>No. Control: 24050844</span>
+    <span>Instituto Tecnológico de Saltillo</span>
+  </div>
+</footer>
+
+<script>
+  // En celular el temario empieza cerrado
+  if (window.matchMedia('(max-width: 960px)').matches) {
+    document.querySelector('.toc').removeAttribute('open');
+  }
+</script>
+</body>
+</html>

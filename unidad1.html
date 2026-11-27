@@ -14,11 +14,11 @@
 <!-- ===== ENCABEZADO ===== -->
 <header class="top">
   <div class="wrap">
-   <a class="logo" href="index.html"><span class="logo-mark"></span>Arquitectura de Computadoras</a>
+    <a class="logo" href="index.html"><span class="logo-mark"></span>Arquitectura de Computadoras</a>
     <nav aria-label="Principal">
       <ul>
         <li><a href="index.html">Inicio</a></li>
-        <li><a href="unidad1.html">Unidad 1</a></li>
+        <li><a href="unidad1.html" aria-current="page">Unidad 1</a></li>
         <li><a href="unidad2.html">Unidad 2</a></li>
         <li><a href="unidad3.html">Unidad 3</a></li>
         <li><a href="unidad4.html">Unidad 4</a></li>
@@ -33,45 +33,305 @@
     <div class="wrap">
       <p class="tag">Unidad 1 de 4</p>
       <h1>Unidad <span class="hl">1</span></h1>
-      <p class="lead">Modelos de Arquitectura</p>
+      <p class="lead">Arquitectura de cómputo</p>
     </div>
   </section>
 
-  <!-- ===== PRESENTACIÓN DE LA UNIDAD ===== -->
-  <section class="unit-section">
-    <div class="wrap">
-      <p class="tag">Material de clase</p>
-      <h2>Presentación de la <span class="hl">unidad</span></h2>
+  <div class="wrap unit">
+    <!-- ===== ÍNDICE DEL TEMARIO ===== -->
+    <details class="toc" open>
+      <summary>Temario</summary>
+      <ol>
+      <li><a href="#t1-1"><span>1.1</span>Modelos de arquitectura de cómputo</a></li>
+      <li><a href="#t1-1-1" style="padding-left:18px"><span>1.1.1</span>Clásicas</a></li>
+      <li><a href="#t1-1-2" style="padding-left:18px"><span>1.1.2</span>Segmentadas</a></li>
+      <li><a href="#t1-1-3" style="padding-left:18px"><span>1.1.3</span>De multiprocesamiento</a></li>
+      <li><a href="#t1-2"><span>1.2</span>Análisis de componentes</a></li>
+      <li><a href="#t1-2-1" style="padding-left:18px"><span>1.2.1</span>Arquitecturas</a></li>
+      <li><a href="#t1-2-2" style="padding-left:18px"><span>1.2.2</span>Memoria</a></li>
+      <li><a href="#t1-2-3" style="padding-left:18px"><span>1.2.3</span>Manejo de la entrada/salida</a></li>
+      <li><a href="#t1-2-4" style="padding-left:18px"><span>1.2.4</span>Buses</a></li>
+      <li><a href="#t1-2-5" style="padding-left:18px"><span>1.2.5</span>Interrupciones</a></li>
+      <li class="toc-mat"><a href="#material"><span>▸</span>Material de la unidad</a></li>
+      </ol>
+    </details>
 
+    <!-- ===== CONTENIDO ===== -->
+    <div class="content">
+<section class="topic" id="t1-1">
+  <div class="topic-head"><span class="num">1.1</span><h2>Modelos de arquitectura de cómputo</h2></div>
+  <p>Las arquitecturas de cómputo son la forma en que se organizan y relacionan los componentes de una computadora para procesar información. Se agrupan en tres modelos según cómo ejecutan las instrucciones.</p>
+
+  <div class="sub" id="t1-1-1">
+    <h3><span class="num">1.1.1</span> Clásicas</h3>
+    <p>Son los modelos tradicionales para organizar los componentes principales de una computadora. Usan principalmente un procesador y ejecutan las instrucciones de manera secuencial. Fueron la base de muchas computadoras actuales.</p>
+    <h4>Arquitectura de Von Neumann</h4>
+    <p>Propuesta por John von Neumann. Los datos y las instrucciones se almacenan en una <strong>misma memoria</strong>. Sus componentes son la CPU, la memoria, los dispositivos de entrada y salida y los buses de comunicación.</p>
+    <ol class="flow">
+      <li><b>Búsqueda</b>Obtiene la instrucción de la memoria.</li>
+      <li><b>Decodificación</b>Interpreta la instrucción.</li>
+      <li><b>Ejecución</b>Realiza la operación indicada.</li>
+    </ol>
+    <div class="pros">
+      <div><b>Ventaja</b><ul><li>Estructura sencilla y flexible.</li></ul></div>
+      <div><b>Desventaja</b><ul><li>Datos e instrucciones comparten el mismo acceso, lo que genera un cuello de botella.</li></ul></div>
+    </div>
+    <h4>Arquitectura Harvard</h4>
+    <p>Usa <strong>memorias independientes</strong> para instrucciones y datos, cada una con su propio bus. Así el procesador puede acceder a ambas al mismo tiempo.</p>
+    <div class="pros">
+      <div><b>Ventaja</b><ul><li>Mejor rendimiento por el acceso simultáneo a instrucciones y datos.</li></ul></div>
+      <div><b>Desventaja</b><ul><li>Diseño y administración más complejos.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t1-1-2">
+    <h3><span class="num">1.1.2</span> Segmentadas</h3>
+    <p>La arquitectura segmentada, también llamada <strong>pipeline</strong>, divide la ejecución de una instrucción en etapas. Mientras una instrucción está en una etapa, otra puede procesarse en una etapa diferente, como en una línea de ensamblaje.</p>
+    <ol class="flow">
+      <li><b>Fetch</b>Búsqueda de la instrucción.</li>
+      <li><b>Decode</b>Decodificación.</li>
+      <li><b>Execute</b>Ejecución de la operación.</li>
+      <li><b>Memory</b>Acceso a memoria.</li>
+      <li><b>Write Back</b>Almacenamiento del resultado.</li>
+    </ol>
+    <p>Su objetivo es incrementar el rendimiento del procesador al trabajar con varias instrucciones de forma parcialmente simultánea.</p>
+    <div class="pros">
+      <div><b>Ventajas</b><ul><li>Mayor rendimiento.</li><li>Mejor aprovechamiento de los recursos del procesador.</li></ul></div>
+      <div><b>Desventajas</b><ul><li>Diseño más complejo.</li><li>Conflictos entre instrucciones, conocidos como riesgos del pipeline.</li></ul></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t1-1-3">
+    <h3><span class="num">1.1.3</span> De multiprocesamiento</h3>
+    <p>Utilizan dos o más procesadores o unidades de procesamiento dentro de un sistema para realizar tareas de manera simultánea o paralela.</p>
+    <div class="pros">
+      <div><b>Ventajas</b><ul><li>Mayor capacidad de procesamiento.</li><li>Ejecución paralela de tareas.</li><li>Mayor disponibilidad del sistema en algunas configuraciones.</li></ul></div>
+      <div><b>Desventajas</b><ul><li>Mayor costo.</li><li>Diseño y administración más complejos.</li><li>No todas las aplicaciones aprovechan varios procesadores.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="topic" id="t1-2">
+  <div class="topic-head"><span class="num">1.2</span><h2>Análisis de componentes</h2></div>
+  <p>Una computadora está formada por componentes que trabajan juntos para procesar información.</p>
+  <div class="mini">
+    <div><b>CPU</b><p>Ejecuta las instrucciones.</p></div>
+    <div><b>ALU</b><p>Realiza operaciones aritméticas y lógicas.</p></div>
+    <div><b>Registros</b><p>Guardan temporalmente lo que usa la CPU.</p></div>
+    <div><b>Buses</b><p>Transportan datos, direcciones y señales de control.</p></div>
+    <div><b>Memoria</b><p>Almacena programas y datos.</p></div>
+    <div><b>Entrada / salida</b><p>Comunica con dispositivos externos.</p></div>
+  </div>
+
+  <div class="sub" id="t1-2-1">
+    <h3><span class="num">1.2.1</span> Arquitecturas</h3>
+    <p>Una arquitectura define cómo se organizan los componentes de una computadora y cómo se comunican entre sí. En la arquitectura de Von Neumann destaca el concepto de <strong>programa almacenado</strong>: las instrucciones y los datos se encuentran en la memoria.</p>
+
+    <div class="deep" id="t1-2-1-1">
+      <h4><span class="num">1.2.1.1</span> Unidad central de procesamiento</h4>
+      <p>La CPU (Central Processing Unit) es "el cerebro de la computadora": ejecuta las instrucciones de los programas y procesa los datos. Sus funciones son ejecutar instrucciones, realizar operaciones, controlar procesos, trabajar con la memoria y comunicarse con otros componentes por medio de los buses.</p>
+      <div class="mini">
+        <div><b>Unidad de control</b><p>Coordina la ejecución de las instrucciones.</p></div>
+        <div><b>ALU</b><p>Operaciones aritméticas y lógicas.</p></div>
+        <div><b>Registros</b><p>Almacenamiento temporal.</p></div>
+        <div><b>Reloj</b><p>Sincroniza las operaciones.</p></div>
+        <div><b>Buses internos</b><p>Intercambio de información entre partes.</p></div>
+      </div>
+      <p>Cada instrucción pasa por el ciclo de instrucción:</p>
+      <ol class="flow">
+        <li><b>Fetch</b>Obtiene la instrucción de la memoria.</li>
+        <li><b>Decode</b>Interpreta qué significa.</li>
+        <li><b>Execute</b>Realiza la operación.</li>
+        <li><b>Store</b>Guarda el resultado.</li>
+      </ol>
+    </div>
+
+    <div class="deep" id="t1-2-1-2">
+      <h4><span class="num">1.2.1.2</span> Unidad aritmético-lógica</h4>
+      <p>La ALU es la parte de la CPU que realiza operaciones aritméticas (suma, resta, multiplicación y división) y lógicas. Según la arquitectura, puede haber unidades especializadas para operaciones más complejas.</p>
+      <div class="mini">
+        <div><b>AND</b><p>Verdadero cuando todas las condiciones son verdaderas.</p></div>
+        <div><b>OR</b><p>Verdadero cuando al menos una condición es verdadera.</p></div>
+        <div><b>NOT</b><p>Invierte el valor lógico.</p></div>
+        <div><b>Comparaciones</b><p><code>10 &gt; 5</code> → verdadero · <code>3 &gt; 8</code> → falso</p></div>
+      </div>
+    </div>
+
+    <div class="deep" id="t1-2-1-3">
+      <h4><span class="num">1.2.1.3</span> Registros</h4>
+      <p>Son pequeñas áreas de almacenamiento de muy alta velocidad dentro del procesador. Guardan datos, instrucciones, direcciones, resultados e información de estado. Si la CPU tuviera que ir a la RAM por cada dato, el procesamiento sería mucho menos eficiente.</p>
+      <div class="table-wrap"><table class="t">
+        <tr><th>Registro</th><th>Función</th></tr>
+        <tr><td>Contador de programa (PC)</td><td>Dirección de la siguiente instrucción a ejecutar.</td></tr>
+        <tr><td>Registro de instrucción (IR)</td><td>Instrucción que se está procesando.</td></tr>
+        <tr><td>Propósito general</td><td>Datos y resultados temporales.</td></tr>
+        <tr><td>Registro de estado</td><td>Condiciones producidas por las operaciones.</td></tr>
+        <tr><td>Registro de direcciones</td><td>Dirección de memoria que se usará en una operación.</td></tr>
+      </table></div>
+    </div>
+
+    <div class="deep" id="t1-2-1-4">
+      <h4><span class="num">1.2.1.4</span> Buses</h4>
+      <p>Sistemas de comunicación que transfieren información entre la CPU, la memoria y la entrada/salida. Por ejemplo, cuando la CPU quiere leer un dato:</p>
+      <div class="mini">
+        <div><b>Bus de direcciones</b><p>"Quiero el dato que está en esta dirección."</p></div>
+        <div><b>Bus de control</b><p>"Quiero realizar una lectura."</p></div>
+        <div><b>Bus de datos</b><p>"Aquí está el dato solicitado."</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="t1-2-2">
+    <h3><span class="num">1.2.2</span> Memoria</h3>
+    <p>Conjunto de componentes que almacenan datos, instrucciones y resultados. Permite guardar y recuperar información y ejecutar programas. Los tipos de memoria se distinguen por velocidad, capacidad, duración de la información y costo.</p>
+
+    <div class="deep" id="t1-2-2-1">
+      <h4><span class="num">1.2.2.1</span> Conceptos básicos del manejo de la memoria</h4>
+      <p>El manejo de memoria es el conjunto de técnicas del sistema operativo para asignar, controlar, proteger y liberar la memoria que necesitan los programas.</p>
+      <div class="mini">
+        <div><b>Memoria física y lógica</b><p>La física es el espacio real del equipo; la lógica, el espacio de direcciones de cada programa.</p></div>
+        <div><b>Memoria virtual</b><p>Permite usar más memoria de la disponible apoyándose en el almacenamiento secundario. Es más lenta.</p></div>
+        <div><b>Paginación</b><p>Divide la memoria lógica en páginas de tamaño fijo y la física en marcos.</p></div>
+        <div><b>Segmentación</b><p>Divide el programa en partes lógicas (código, datos, pila, heap) de distintos tamaños.</p></div>
+        <div><b>Fragmentación</b><p>Interna: espacio desperdiciado dentro de un bloque. Externa: huecos libres pequeños entre bloques.</p></div>
+        <div><b>Protección</b><p>Evita que un programa modifique la memoria de otro o del sistema operativo.</p></div>
+      </div>
+    </div>
+
+    <div class="deep" id="t1-2-2-2">
+      <h4><span class="num">1.2.2.2</span> Memoria principal</h4>
+      <p>Formada principalmente por la <strong>RAM</strong>. Guarda temporalmente los programas en ejecución y los datos que necesita el procesador. Es mucho más rápida que el almacenamiento permanente, pero pierde su contenido al apagar el equipo. Se encuentra en capacidades como 4, 8 o 16 GB.</p>
+      <div class="chain"><span>Almacenamiento</span><i>→</i><span>RAM</span><i>→</i><span>CPU</span></div>
+    </div>
+
+    <div class="deep" id="t1-2-2-3">
+      <h4><span class="num">1.2.2.3</span> Memoria caché</h4>
+      <p>Memoria muy rápida y de poca capacidad cerca del procesador. Guarda los datos e instrucciones que la CPU usa con mayor frecuencia para no ir constantemente a la RAM.</p>
+      <div class="mini">
+        <div><b>L1</b><p>La más rápida y pequeña, dentro del procesador.</p></div>
+        <div><b>L2</b><p>Mayor capacidad que L1, un poco más lenta.</p></div>
+        <div><b>L3</b><p>Más grande, compartida entre núcleos.</p></div>
+      </div>
+      <div class="chain"><span>CPU</span><i>→</i><span>Caché</span><i>→</i><span>RAM</span><i>→</i><span>Almacenamiento</span></div>
+      <p>Si el dato está en la caché hay un <strong>acierto</strong> y el acceso es rápido. Si no, la CPU lo busca en la RAM y tarda más.</p>
+    </div>
+  </div>
+
+  <div class="sub" id="t1-2-3">
+    <h3><span class="num">1.2.3</span> Manejo de la entrada/salida</h3>
+
+    <div class="deep" id="t1-2-3-1">
+      <h4><span class="num">1.2.3.1</span> Módulos de entrada y salida</h4>
+      <p>Componentes que comunican al procesador con los periféricos, como teclado, mouse, impresora, disco duro o monitor.</p>
+    </div>
+    <div class="deep" id="t1-2-3-2">
+      <h4><span class="num">1.2.3.2</span> Entrada/salida programada</h4>
+      <p>La forma más sencilla de E/S: la CPU hace todo el trabajo. Inicia cada operación, revisa continuamente el estado del dispositivo, mueve los datos entre dispositivos, registros y memoria, y determina cuándo termina la operación.</p>
+    </div>
+    <div class="deep" id="t1-2-3-3">
+      <h4><span class="num">1.2.3.3</span> Entrada/salida mediante interrupciones</h4>
+      <p>La CPU inicia la operación y sigue con otras tareas. Cuando el dispositivo termina o necesita atención, envía una <strong>señal de interrupción</strong>. Así la CPU no se queda esperando en un ciclo de sondeo (polling) y puede atender varios dispositivos de forma ordenada.</p>
+    </div>
+    <div class="deep" id="t1-2-3-4">
+      <h4><span class="num">1.2.3.4</span> Acceso directo a memoria</h4>
+      <p>El DMA permite que los periféricos transfieran datos directamente hacia y desde la memoria sin intervención constante de la CPU. Un controlador DMA copia bloques de memoria de un dispositivo a otro mientras el procesador realiza otras tareas. Lo usan los controladores de disco, las tarjetas gráficas y las tarjetas de sonido.</p>
+    </div>
+    <div class="deep" id="t1-2-3-5">
+      <h4><span class="num">1.2.3.5</span> Canales y procesadores de entrada/salida</h4>
+      <p>Son una evolución del DMA: el módulo de E/S se convierte en un procesador propio que ejecuta instrucciones de E/S. La CPU solo le indica qué programa de E/S ejecutar y recibe una interrupción al final. Hay canales <strong>selectores</strong>, que atienden un dispositivo rápido a la vez, y <strong>multiplexores</strong>, que atienden varios dispositivos lentos alternándolos.</p>
+    </div>
+  </div>
+
+  <div class="sub" id="t1-2-4">
+    <h3><span class="num">1.2.4</span> Buses</h3>
+    <p>Canales de comunicación que transportan información entre el procesador, la memoria y los dispositivos de entrada y salida.</p>
+
+    <div class="deep" id="t1-2-4-1">
+      <h4><span class="num">1.2.4.1</span> Tipos de buses</h4>
+      <div class="mini">
+        <div><b>Bus de datos</b><p>Transporta los datos. Su tamaño (8, 16, 32 o 64 bits) indica cuánta información mueve a la vez.</p></div>
+        <div><b>Bus de direcciones</b><p>Indica dónde leer o guardar. Su tamaño determina cuánta memoria se puede direccionar.</p></div>
+        <div><b>Bus de control</b><p>Señales que coordinan: leer, escribir, activar dispositivos, interrupciones.</p></div>
+      </div>
+    </div>
+    <div class="deep" id="t1-2-4-2">
+      <h4><span class="num">1.2.4.2</span> Estructura de los buses</h4>
+      <p>Un bus está formado por líneas o conductores: <strong>líneas de datos</strong>, <strong>de direcciones</strong> y <strong>de control</strong>. El <strong>ancho del bus</strong> es la cantidad de bits que transporta al mismo tiempo; un bus de 32 bits mueve 32 bits simultáneamente.</p>
+    </div>
+    <div class="deep" id="t1-2-4-3">
+      <h4><span class="num">1.2.4.3</span> Jerarquía de los buses</h4>
+      <p>Los buses se organizan según su velocidad, función y los dispositivos que conectan.</p>
+      <div class="mini">
+        <div><b>Bus principal</b><p>Conecta los componentes más importantes a alta velocidad.</p></div>
+        <div><b>Bus de expansión</b><p>Para tarjetas adicionales: sonido, red, etc.</p></div>
+        <div><b>Bus de E/S</b><p>Periféricos como teclado, mouse, impresora y USB.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub" id="t1-2-5">
+    <h3><span class="num">1.2.5</span> Interrupciones</h3>
+    <p>Señales que avisan al procesador de que debe atender un evento. La CPU detiene temporalmente lo que hace, atiende la solicitud y luego continúa.</p>
+    <div class="mini">
+      <div><b>De hardware</b><p>Generadas por dispositivos físicos: teclado, mouse, disco, impresora.</p></div>
+      <div><b>De software</b><p>Generadas por un programa para pedir un servicio al sistema.</p></div>
+      <div><b>Internas</b><p>Errores o excepciones dentro del procesador.</p></div>
+    </div>
+  </div>
+</section>
+
+      <!-- ===== MATERIAL DE LA UNIDAD ===== -->
+      <section class="material" id="material">
+        <div class="topic-head"><span class="num">Material</span><h2>Material de la <span class="hl">unidad</span></h2></div>
       <div class="pdf-card">
         <div class="pdf-info">
           <span class="pdf-icon" aria-hidden="true">PDF</span>
           <div>
             <h3>Presentación Unidad 1</h3>
-            <p>Material con el que se presentó la unidad en clase.</p>
+            <p>Arquitecturas de cómputo · 49 diapositivas.</p>
           </div>
         </div>
         <div class="pdf-actions">
-          <a class="btn" href="/avances/unidad1.pdf" target="_blank" rel="noopener">Abrir PDF</a>
-          <a class="btn ghost" href="/avances/unidad1.pdf" download>Descargar</a>
+          <a class="btn" href="assets/presentaciones/unidad1.pdf" target="_blank" rel="noopener">Abrir</a>
+          <a class="btn ghost" href="assets/presentaciones/unidad1.pdf" download>Descargar</a>
         </div>
       </div>
-
-      <!-- Visor PDF -->
       <div class="pdf-viewer">
-        <iframe src="/avances/unidad1.pdf" title="Presentación Unidad 1"></iframe>
+        <iframe src="assets/presentaciones/unidad1.pdf" title="Presentación Unidad 1" loading="lazy"></iframe>
       </div>
+      <div class="pdf-card">
+        <div class="pdf-info">
+          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <div>
+            <h3>Reporte de la Práctica 1</h3>
+            <p>Identificación de tarjetas madre, memoria RAM, procesador y unidades SSD de distintas generaciones.</p>
+          </div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn" href="assets/practicas/practica1.pdf" target="_blank" rel="noopener">Abrir</a>
+          <a class="btn ghost" href="assets/practicas/practica1.pdf" download>Descargar</a>
+        </div>
+      </div>
+        <div class="pager"><a class="btn ghost" href="index.html">← Inicio</a><a class="btn" href="unidad2.html">Unidad 2 →</a></div>
+      </section>
     </div>
-  </section>
+  </div>
 </main>
 
 <!-- ===== PIE DE PÁGINA ===== -->
 <footer class="foot">
-  <div class="wrap"><span>Valery Berenice Alvarado Silva</span>
-  <span>No. Control: 24050844</span>
-  <span>Instituto Tecnológico de Saltillo</span>
+  <div class="wrap">
+    <span class="foot-id"><img src="logo.png" alt="Escudo del Instituto Tecnológico de Saltillo">Valery Berenice Alvarado Silva</span>
+    <span>No. Control: 24050844</span>
+    <span>Instituto Tecnológico de Saltillo</span>
   </div>
 </footer>
 
+<script>
+  // En celular el temario empieza cerrado
+  if (window.matchMedia('(max-width: 960px)').matches) {
+    document.querySelector('.toc').removeAttribute('open');
+  }
+</script>
 </body>
 </html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unidad 3 · Arquitectura de Computadoras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=Sora:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== ENCABEZADO ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="logo-mark"></span>Arquitectura de Computadoras</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="unidad1.html">Unidad 1</a></li>
+        <li><a href="unidad2.html">Unidad 2</a></li>
+        <li><a href="unidad3.html" aria-current="page">Unidad 3</a></li>
+        <li><a href="unidad4.html">Unidad 4</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ===== ENCABEZADO DE LA UNIDAD ===== -->
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="tag">Unidad 3 de 4</p>
+      <h1>Unidad <span class="hl">3</span></h1>
+      <p class="lead">Arquitectura de computadoras</p>
+    </div>
+  </section>
+
+  <div class="wrap unit">
+    <!-- ===== ÍNDICE DEL TEMARIO ===== -->
+    <details class="toc" open>
+      <summary>Temario</summary>
+      <ol>
+      <li><a href="#t3-1"><span>3.1</span>Chipset</a></li>
+      <li><a href="#t3-1-1" style="padding-left:18px"><span>3.1.1</span>Unidad central de procesamiento</a></li>
+      <li><a href="#t3-1-2" style="padding-left:18px"><span>3.1.2</span>Controlador de bus</a></li>
+      <li><a href="#t3-1-3" style="padding-left:18px"><span>3.1.3</span>Puertas de entrada/salida</a></li>
+      <li><a href="#t3-1-4" style="padding-left:18px"><span>3.1.4</span>Controlador de interrupciones</a></li>
+      <li><a href="#t3-1-5" style="padding-left:18px"><span>3.1.5</span>Controlador de acceso directo a memoria (DMA)</a></li>
+      <li><a href="#t3-1-6" style="padding-left:18px"><span>3.1.6</span>Circuitos de temporización</a></li>
+      <li><a href="#t3-1-7" style="padding-left:18px"><span>3.1.7</span>Circuitos de control</a></li>
+      <li><a href="#t3-1-8" style="padding-left:18px"><span>3.1.8</span>Circuitos de video</a></li>
+      <li><a href="#t3-2"><span>3.2</span>Aplicaciones</a></li>
+      <li><a href="#t3-2-1" style="padding-left:18px"><span>3.2.1</span>Entrada/salida</a></li>
+      <li><a href="#t3-2-2" style="padding-left:18px"><span>3.2.2</span>Almacenamiento</a></li>
+      <li><a href="#t3-2-3" style="padding-left:18px"><span>3.2.3</span>Fuentes de alimentación</a></li>
+      <li><a href="#t3-3"><span>3.3</span>Ambientes de servicio</a></li>
+      <li><a href="#t3-3-1" style="padding-left:18px"><span>3.3.1</span>Negocios</a></li>
+      <li><a href="#t3-3-2" style="padding-left:18px"><span>3.3.2</span>Industria</a></li>
+      <li><a href="#t3-3-3" style="padding-left:18px"><span>3.3.3</span>Comercio electrónico</a></li>
+      <li class="toc-mat"><a href="#material"><span>▸</span>Material de la unidad</a></li>
+      </ol>
+    </details>
+
+    <!-- ===== CONTENIDO ===== -->
+    <div class="content">
+<section class="topic" id="t3-1">
+  <div class="topic-head"><span class="num">3.1</span><h2>Chipset</h2></div>
+  <p>El chipset es el centro de comunicaciones de la tarjeta madre. Controla y organiza los datos entre el procesador y el resto de los componentes: discos, RAM, tarjeta gráfica, puertos USB, monitor, teclado y mouse. Funciona como un controlador de tráfico que organiza, prioriza y encamina los datos.</p>
+  <p>También determina la compatibilidad: si una CPU o una memoria no "hablan el mismo idioma" que el chipset, no funcionarán o lo harán con limitaciones. Si la CPU es el cerebro, el chipset es el sistema nervioso.</p>
+
+  <div class="sub" id="t3-1-1">
+    <h3><span class="num">3.1.1</span> Unidad central de procesamiento</h3>
+    <p>La CPU no se conecta directamente a la mayoría de los componentes: usa el chipset como puente para enviar y recibir datos de la memoria y los periféricos. Recibe del chipset las señales de reloj y le envía direcciones y señales de control.</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Esquema</th><th>Cómo se organiza</th></tr>
+      <tr><td>Tradicional</td><td><strong>Northbridge</strong>: une la CPU con la RAM y el video (AGP/PCIe). <strong>Southbridge</strong>: maneja periféricos lentos (discos, USB, audio, red, BIOS).</td></tr>
+      <tr><td>Moderno</td><td>El northbridge se integra en la CPU (controlador de memoria y líneas PCIe). El southbridge evoluciona al <strong>PCH</strong> (Intel) o <strong>FCH</strong> (AMD), conectado por enlaces punto a punto como DMI o UMI.</td></tr>
+    </table></div>
+    <div class="mini">
+      <div><b>Núcleo físico</b><p>Unidad de procesamiento independiente.</p></div>
+      <div><b>Hyper-Threading / SMT</b><p>Un núcleo ejecuta dos hilos a la vez.</p></div>
+      <div><b>Frecuencia (GHz)</b><p>Ciclos de reloj por segundo.</p></div>
+      <div><b>IPC</b><p>Instrucciones por ciclo: eficiencia de la arquitectura.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t3-1-2">
+    <h3><span class="num">3.1.2</span> Controlador de bus</h3>
+    <p>El bus es el camino por donde viajan los datos; el controlador de bus organiza ese tráfico.</p>
+    <div class="mini">
+      <div><b>Arbitraje</b><p>Decide qué dispositivo usa el bus cuando varios lo piden.</p></div>
+      <div><b>Control de acceso</b><p>Da o niega permiso para evitar choques de datos.</p></div>
+      <div><b>Sincronización</b><p>Permite que dispositivos de distinta velocidad se entiendan.</p></div>
+      <div><b>Traducción</b><p>Conecta buses de distinto ancho o velocidad.</p></div>
+    </div>
+    <p>El <strong>maestro</strong> (por ejemplo, la CPU) inicia la comunicación y el <strong>esclavo</strong> (por ejemplo, la memoria) responde. Los métodos de arbitraje son en cadena (daisy chain), por consulta (polling) y por petición independiente.</p>
+    <ul>
+      <li><strong>Bus de datos:</strong> bidireccional, transporta la información.</li>
+      <li><strong>Bus de direcciones:</strong> unidireccional, de la CPU hacia afuera. Con 32 bits se direccionan 4 GB.</li>
+      <li><strong>Bus de control:</strong> leer, escribir, reloj e interrupciones.</li>
+    </ul>
+    <p class="callout">Ancho de banda = ancho del bus × frecuencia. Los buses <strong>paralelos</strong> envían varios bits a la vez (PCI antiguo) y los <strong>serie</strong> bit por bit a gran velocidad (PCI Express, USB, SATA).</p>
+  </div>
+
+  <div class="sub" id="t3-1-3">
+    <h3><span class="num">3.1.3</span> Puertas de entrada/salida</h3>
+    <p>Interfaces físicas y lógicas para transferir datos entre la CPU o la memoria y los periféricos. Actúan como puente y traducen la información entre el bus del sistema y los controladores de los dispositivos.</p>
+    <div class="mini">
+      <div><b>Serie</b><p>Bit a bit: USB, Ethernet.</p></div>
+      <div><b>Paralelo</b><p>Varios bits simultáneamente.</p></div>
+      <div><b>Mapeados en memoria (MMIO)</b><p>Comparten el espacio de direcciones de la RAM.</p></div>
+      <div><b>Mapeados en E/S</b><p>Espacio de direcciones y líneas de control propios.</p></div>
+    </div>
+  </div>
+
+  <div class="sub" id="t3-1-4">
+    <h3><span class="num">3.1.4</span> Controlador de interrupciones</h3>
+    <p>Gestiona las peticiones de interrupción de los módulos de E/S. Cada módulo conecta sus líneas de petición y reconocimiento al controlador, y el procesador solo necesita una línea de cada una hacia él. El controlador establece prioridades entre los módulos e informa al procesador cuál necesita atención.</p>
+  </div>
+
+  <div class="sub" id="t3-1-5">
+    <h3><span class="num">3.1.5</span> Controlador de acceso directo a memoria (DMA)</h3>
+    <p>Circuito del chipset que transfiere datos entre los periféricos y la RAM sin pasar por la CPU. Permite que discos, tarjetas de red o de sonido muevan grandes bloques de datos.</p>
+    <ol class="flow">
+      <li>El periférico pide acceso al DMA.</li>
+      <li>El DMA pide a la CPU liberar el bus.</li>
+      <li>La CPU cede el bus y el DMA transfiere a la RAM.</li>
+      <li>El DMA envía una interrupción (IRQ) al terminar.</li>
+    </ol>
+  </div>
+
+  <div class="sub" id="t3-1-6">
+    <h3><span class="num">3.1.6</span> Circuitos de temporización</h3>
+    <p>Generan el reloj de la computadora: una onda cuadrada que marca el ritmo para que la CPU, la memoria y los buses trabajen coordinados. Cada subida y bajada completa es un ciclo.</p>
+    <div class="mini">
+      <div><b>Frecuencia</b><p>Ciclos por segundo, en Hz. 1 GHz = mil millones de ciclos por segundo.</p></div>
+      <div><b>Periodo</b><p>Duración de un ciclo. A 1 GHz, 1 nanosegundo.</p></div>
+    </div>
+    <p>Más frecuencia suele significar más velocidad, pero también más calor y más consumo de energía.</p>
+  </div>
+
+  <div class="sub" id="t3-1-7">
+    <h3><span class="num">3.1.7</span> Circuitos de control</h3>
+    <p>Controladores que gestionan y sincronizan la transferencia de datos entre la CPU o la memoria y los periféricos. Interpretan las órdenes de la CPU, manejan las señales de reloj y revisan el estado del periférico (ocupado, listo, error). Incluyen registros de estado, control y datos, y una lógica de decodificación que reconoce la dirección del dispositivo. Operan por E/S programada, por interrupciones o por DMA.</p>
+  </div>
+
+  <div class="sub" id="t3-1-8">
+    <h3><span class="num">3.1.8</span> Circuitos de video</h3>
+    <p>Los controladores de video o adaptadores gráficos convierten los datos digitales en señales que entiende la pantalla. Reciben instrucciones de la CPU, procesan las imágenes y usan su propia memoria, la <strong>VRAM</strong>, para guardar imágenes, colores, texturas y cuadros. Muchos incluyen una <strong>GPU</strong> especializada en cálculos gráficos.</p>
+  </div>
+</section>
+
+<section class="topic" id="t3-2">
+  <div class="topic-head"><span class="num">3.2</span><h2>Aplicaciones</h2></div>
+  <p>Cómo se diseña, selecciona y optimiza el hardware para tareas o entornos específicos. Se evalúa la potencia de procesamiento, el ancho de banda y la capacidad de E/S que necesita cada tipo de software, como gráficos, tiempo real o bases de datos.</p>
+
+  <div class="sub" id="t3-2-1">
+    <h3><span class="num">3.2.1</span> Entrada/salida</h3>
+    <div class="mini">
+      <div><b>Entrada</b><p>Teclado, mouse, micrófono, cámara, escáner.</p></div>
+      <div><b>Salida</b><p>Monitor, bocinas, impresora, proyector.</p></div>
+      <div><b>Ambas</b><p>Pantalla táctil, tarjeta de red, disco externo.</p></div>
+    </div>
+    <p>Se conectan por puertos como USB, HDMI, audio, Ethernet o Bluetooth. Cada dispositivo tiene un controlador que traduce entre él y la computadora. La CPU se comunica con ellos por <strong>E/S programada</strong> (pregunta todo el tiempo si ya terminaron), por <strong>interrupciones</strong> (el dispositivo avisa) o por <strong>DMA</strong> (los datos van directo a la memoria).</p>
+  </div>
+
+  <div class="sub" id="t3-2-2">
+    <h3><span class="num">3.2.2</span> Almacenamiento</h3>
+    <p>Subsistema que conserva instrucciones y datos. Se organiza en una jerarquía que equilibra costo, velocidad y capacidad.</p>
+    <div class="chain"><span>Registros</span><i>→</i><span>Caché L1-L3 (SRAM)</span><i>→</i><span>RAM (DRAM)</span><i>→</i><span>SSD / HDD</span></div>
+    <p>Funciona gracias al <strong>principio de localidad</strong>, espacial y temporal. La CPU ubica cada celda por el bus de direcciones, y el DMA permite que el almacenamiento secundario pase bloques completos a la RAM.</p>
+  </div>
+
+  <div class="sub" id="t3-2-3">
+    <h3><span class="num">3.2.3</span> Fuentes de alimentación</h3>
+    <p>Obtienen energía de la red eléctrica en los voltajes que necesita el equipo y lo protegen de fluctuaciones como la sobretensión.</p>
+    <div class="table-wrap"><table class="t">
+      <tr><th>Tipo</th><th>Etapas</th><th>Características</th></tr>
+      <tr><td>Lineal</td><td>Transformador → rectificador → filtro → regulación</td><td>Menos eficiente: parte de la energía se pierde como calor. Bajo costo.</td></tr>
+      <tr><td>Conmutada</td><td>Rectificador → conmutador → transformador → rectificador → salida</td><td>Usa transistores. Más eficiente, más pequeña y se calienta menos. Es la que usan las PC.</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section class="topic" id="t3-3">
+  <div class="topic-head"><span class="num">3.3</span><h2>Ambientes de servicio</h2></div>
+  <p>Infraestructuras de cómputo (hardware, servidores, redes y almacenamiento) que mantienen operando el software que da servicio a distintos sectores. Deben garantizar que el servicio esté disponible, que pueda crecer con más usuarios y que la información esté protegida. Cada ambiente exige un diseño de hardware diferente.</p>
+
+  <div class="sub" id="t3-3-1">
+    <h3><span class="num">3.3.1</span> Negocios</h3>
+    <p>Los equipos que una empresa necesita para trabajar: computadoras y laptops, servidores con la información de clientes, ventas e inventario, redes cableadas y Wi-Fi, punto de venta (caja, lector de código de barras, impresora de tickets, terminal) y sistemas como ERP. También respaldos o nube.</p>
+    <p class="callout">Ejemplo: al vender en una tienda, el lector de códigos registra el producto, la computadora guarda la venta y el servidor descuenta el inventario automáticamente por la red.</p>
+  </div>
+
+  <div class="sub" id="t3-3-2">
+    <h3><span class="num">3.3.2</span> Industria</h3>
+    <p>El sector que diseña, fabrica y vende procesadores, memorias, chipsets y buses.</p>
+    <div class="mini">
+      <div><b>Diseñadores fabless</b><p>Crean arquitecturas sin fábrica propia: Nvidia, AMD, Apple, Qualcomm.</p></div>
+      <div><b>Fundidoras</b><p>Fabrican los chips en obleas de silicio: TSMC, Samsung, Intel Foundry.</p></div>
+      <div><b>EDA e IP</b><p>Software de diseño y bloques de propiedad intelectual: Synopsys, Cadence.</p></div>
+    </div>
+    <p>Las arquitecturas dominantes son <strong>x86</strong> en escritorio y servidores, <strong>ARM</strong> en móviles y nube, y <strong>RISC-V</strong>, de código abierto, que crece en sistemas embebidos e IA. Los aceleradores de IA (GPU, TPU, NPU) son la tendencia actual.</p>
+  </div>
+
+  <div class="sub" id="t3-3-3">
+    <h3><span class="num">3.3.3</span> Comercio electrónico</h3>
+    <p>Compraventa de bienes y servicios por Internet, entre empresas, consumidores o ambos. Incluye tiendas en línea de minoristas, plataformas de economía colaborativa, comercio en redes sociales y venta de productos digitales. Requiere servidores y centros de datos capaces de atender millones de visitas simultáneas.</p>
+  </div>
+</section>
+
+      <!-- ===== MATERIAL DE LA UNIDAD ===== -->
+      <section class="material" id="material">
+        <div class="topic-head"><span class="num">Material</span><h2>Material de la <span class="hl">unidad</span></h2></div>
+      <div class="pdf-card">
+        <div class="pdf-info">
+          <span class="pdf-icon" aria-hidden="true">PDF</span>
+          <div>
+            <h3>Presentación Unidad 3</h3>
+            <p>Arquitectura de computadoras · Equipo 3 · 27 diapositivas.</p>
+          </div>
+        </div>
+        <div class="pdf-actions">
+          <a class="btn" href="assets/presentaciones/unidad3.pdf" target="_blank" rel="noopener">Abrir</a>
+          <a class="btn ghost" href="assets/presentaciones/unidad3.pdf" download>Descargar</a>
+        </div>
+      </div>
+      <div class="pdf-viewer">
+        <iframe src="assets/presentaciones/unidad3.pdf" title="Presentación Unidad 3" loading="lazy"></iframe>
+      </div>
+      <div class="pdf-card pending">
+        <div class="pdf-info">
+          <span class="pdf-icon off" aria-hidden="true">PDF</span>
+          <div>
+            <h3>Reporte de la Práctica 3</h3>
+            <p>Se agregará cuando se realice la práctica.</p>
+          </div>
+        </div>
+        <span class="pill">Pendiente</span>
+      </div>
+        <div class="pager"><a class="btn ghost" href="unidad2.html">← Unidad 2</a><a class="btn" href="unidad4.html">Unidad 4 →</a></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- ===== PIE DE PÁGINA ===== -->
+<footer class="foot">
+  <div class="wrap">
+    <span class="foot-id"><img src="logo.png" alt="Escudo del Instituto Tecnológico de Saltillo">Valery Berenice Alvarado Silva</span>
+    <span>No. Control: 24050844</span>
+    <span>Instituto Tecnológico de Saltillo</span>
+  </div>
+</footer>
+
+<script>
+  // En celular el temario empieza cerrado
+  if (window.matchMedia('(max-width: 960px)').matches) {
+    document.querySelector('.toc').removeAttribute('open');
+  }
+</script>
+</body>
+</html>
