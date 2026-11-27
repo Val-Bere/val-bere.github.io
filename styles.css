@@ -1,0 +1,120 @@
+/* =========================================================
+   PLANTILLA — estilo futurista azul / verde
+   Layout: barra de vidrio con disco HUD central, secciones con
+   cortes diagonales que alternan degradado azul-verde y noche,
+   esfera luminosa, líneas de circuito y tarjetas de vidrio.
+   ========================================================= */
+:root{
+  /* Colores */
+  --night:#03111b;      /* fondo más oscuro */
+  --deep:#06283a;       /* azul petróleo */
+  --ocean:#0a5f86;      /* azul medio */
+  --teal:#0b9a9e;       /* verde azulado */
+  --cyan:#45e7f2;       /* acento brillante */
+  --mint:#62f3b5;       /* acento verde */
+  --ink:#e9fbff;        /* texto principal */
+  --muted:#a3cbd6;      /* texto secundario */
+  --line:rgba(69,231,242,.28);
+  --glass:rgba(255,255,255,.07);
+  --glass-strong:rgba(3,17,27,.55);
+  --paper:#eaf8f7;      /* sección clara */
+  --paper-ink:#06283a;
+
+  --grad-main:linear-gradient(135deg,#0a4f8f 0%,#0b86a8 40%,#0fae9c 75%,#2cc98a 100%);
+  --grad-text:linear-gradient(90deg,var(--cyan),var(--mint));
+
+  /* Tipografía */
+  --display:"Exo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Sora","Segoe UI",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+
+  --cut:6vw;            /* inclinación de los cortes diagonales */
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+/* CAMBIO: min-height + flex para que el pie quede abajo */
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.65;overflow-x:hidden;
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
+
+/* ---------- Utilidades ---------- */
+.hl{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.tag::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:12px 22px;border-radius:4px;color:var(--night);background:var(--grad-text);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 8px 30px rgba(69,231,242,.35);transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.3) inset,0 12px 40px rgba(98,243,181,.45)}
+.btn.ghost{background:transparent;color:var(--cyan);box-shadow:0 0 0 1px var(--cyan) inset}
+
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+.lead{color:var(--muted);max-width:52ch;margin:0}
+
+/* Marcador de imagen */
+.ph{position:relative;display:grid;place-items:center;border-radius:10px;border:1px dashed var(--line);
+  background:repeating-linear-gradient(135deg,rgba(69,231,242,.06) 0 10px,transparent 10px 20px),var(--glass-strong);
+  color:var(--muted);font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;min-height:120px;max-width:100%}
+
+/* ---------- Encabezado ---------- */
+/* CAMBIO: -webkit-backdrop-filter para Safari */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(3,17,27,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem}
+.logo-mark{width:34px;height:34px;border-radius:50%;border:2px solid var(--cyan);box-shadow:0 0 14px var(--cyan),inset 0 0 10px rgba(69,231,242,.5);position:relative}
+.logo-mark::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--grad-text)}
+.top nav ul{list-style:none;display:flex;gap:4px;flex-wrap:wrap;margin:0;padding:0}
+.top nav a{display:block;text-decoration:none;font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:4px;color:var(--muted)}
+.top nav a:hover{color:var(--ink);background:var(--glass)}
+.top nav a[aria-current="page"]{color:var(--night);background:var(--cyan)}
+/* disco HUD al centro de la barra
+   CAMBIO: translate(-50%,-25%) para que cuelgue debajo y no tape el menú */
+.hud-disc{position:absolute;left:50%;top:100%;transform:translate(-50%,-25%);width:74px;height:74px;border-radius:50%;
+  background:radial-gradient(circle,var(--deep) 45%,transparent 46%),conic-gradient(from 0deg,var(--cyan),var(--mint),var(--ocean),var(--cyan));
+  box-shadow:0 0 30px rgba(69,231,242,.55);animation:spin 14s linear infinite;pointer-events:none}
+.hud-disc::after{content:"";position:absolute;inset:22px;border-radius:50%;border:2px dotted var(--cyan)}
+@keyframes spin{to{transform:translate(-50%,-25%) rotate(360deg)}}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--grad-main);padding-block:90px calc(90px + var(--cut));clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 400px at 18% 30%,rgba(69,231,242,.45),transparent 60%),
+  radial-gradient(500px 380px at 85% 70%,rgba(98,243,181,.35),transparent 60%),
+  linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/44px 44px,
+  linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/44px 44px;pointer-events:none}
+/* CAMBIO: una sola columna (antes 1fr 1.05fr con la segunda vacía) */
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+.hero-copy{min-width:0;display:grid;gap:20px}
+.hero h1{font-size:clamp(2.1rem,4.4vw,3.5rem);font-weight:800;line-height:1;letter-spacing:-.01em}
+.hero h1 small{display:block;font-size:.5em;font-weight:600;margin-bottom:10px}
+.hero h1 .hl{background:linear-gradient(90deg,#b7fbff,var(--mint));-webkit-background-clip:text;background-clip:text}
+/* CAMBIO: texto más ancho */
+.hero .lead{color:rgba(233,251,255,.85);max-width:65ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+.screen{position:relative;min-width:0;aspect-ratio:4/3;max-width:100%}
+.screen-main{position:absolute;inset:12% 10%;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(3,17,27,.45);box-shadow:0 30px 60px rgba(3,17,27,.45),0 0 40px rgba(69,231,242,.3);overflow:hidden}
+.screen-main svg{width:100%;height:100%;display:block}
+.float{position:absolute;width:24%;aspect-ratio:4/3;min-height:0;border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.12);animation:bob 6s ease-in-out infinite}
+.float.f1{top:0;right:4%}
+.float.f2{top:16%;right:-2%;animation-delay:-2s}
+.float.f3{bottom:2%;left:0;animation-delay:-4s}
+.float.f4{bottom:-2%;left:24%;animation-delay:-1s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* ---------- Pie simple ---------- */
+.foot{border-top:1px solid var(--line);background:var(--night)}
+.foot .wrap{padding-block:18px;font-family:var(--mono);font-size:.74rem;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:880px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hud-disc{display:none}
+}
+@media (max-width:560px){
+  .hero{padding-block:56px calc(60px + var(--cut))}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
